@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0e0f13;
+  --surface:   rgba(255,255,255,0.04);
+  --surface2:  rgba(255,255,255,0.07);
+  --border:    rgba(255,255,255,0.08);
+  --border2:   rgba(255,255,255,0.13);
+  --text:      #e2e4f0;
+  --muted:     #6b7080;
+  --accent:    #6c63ff;
+  --accent2:   #a78bfa;
+  --danger:    #ef4444;
+  --success:   #22c55e;
+  --glass:     rgba(18,19,26,0.85);
+  --radius:    16px;
+  --radius-sm: 10px;
+  font-family: 'Sora', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body { min-height: 100vh; overflow: hidden; }
+
+#root { width: 100%; height: 100vh; display: flex; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+/* SVG icons default style */
+svg { display: block; flex-shrink: 0; }
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(108,99,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 80%, rgba(167,139,250,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 60% 10%, rgba(99,102,241,0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
